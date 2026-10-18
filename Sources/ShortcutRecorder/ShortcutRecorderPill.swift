@@ -19,6 +19,8 @@ struct ShortcutRecorderPill: View {
 
     var body: some View {
         content
+            // The label is only a picture: a click on its glyphs must reach the recorder's own tap, not end at the text.
+            .allowsHitTesting(false)
             .padding(.horizontal, 26) // Room for the remove button so the label never shifts.
             .frame(minWidth: style.minWidth, minHeight: style.height)
             .background(
