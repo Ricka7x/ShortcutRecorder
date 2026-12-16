@@ -41,6 +41,25 @@ final class PillLayoutTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(fitted.height, 36)
     }
 
+    func testSmallPaddingKeepsACompactRecorderTheSameSizeInEveryNormalState() {
+        var style = ShortcutRecorderStyle(horizontalPadding: 8)
+        style.minWidth = 112
+        style.font = .system(size: 11, weight: .medium)
+        let pills: [ShortcutRecorderPill] = [
+            .init(shortcutText: nil, isRecording: false),
+            .init(shortcutText: nil, isRecording: true),
+            .init(shortcutText: "⌃⌥⇧⌘B", isRecording: false),
+            .init(shortcutText: nil, isRecording: true, liveModifiers: "⌃⌥⇧⌘"),
+        ]
+        for pill in pills {
+            XCTAssertEqual(size(of: pill, style: style).width, 112, accuracy: 0.5)
+        }
+    }
+
+    func testDefaultPaddingIsUnchanged() {
+        XCTAssertEqual(ShortcutRecorderStyle.default.horizontalPadding, 26)
+    }
+
     func testLongConflictMessageGrowsInsteadOfClipping() {
         let short = size(of: .init(shortcutText: nil, isRecording: true))
         let long = size(of: .init(shortcutText: nil, isRecording: true, feedback: .error("Used by “A Very Long Menu Item Title”")))

@@ -185,6 +185,7 @@ Every property has a default that follows the system appearance and accent colou
 | `minWidth` | `CGFloat` | Minimum width, default `148` |
 | `font` | `Font` | Placeholder, prompt and conflict text |
 | `shortcutFont` | `Font` | The recorded shortcut |
+| `horizontalPadding` | `CGFloat` | Space on each side of the text, default `26`. Lower it for a compact recorder |
 
 ### Applying your app's theme
 

@@ -22,6 +22,9 @@ public struct ShortcutRecorderStyle {
     public var cornerRadius: CGFloat
     public var height: CGFloat
     public var minWidth: CGFloat
+    /// Space on each side of the text. The default leaves room for the remove button; a smaller value makes a
+    /// compact recorder, where a long shortcut can sit under that button while the pointer is over it.
+    public var horizontalPadding: CGFloat
     /// Placeholder, prompt and conflict text.
     public var font: Font
     /// The recorded shortcut itself.
@@ -39,7 +42,8 @@ public struct ShortcutRecorderStyle {
         height: CGFloat = 28,
         minWidth: CGFloat = 150,
         font: Font = .system(size: 12, weight: .medium),
-        shortcutFont: Font = .system(size: 13, weight: .semibold)
+        shortcutFont: Font = .system(size: 13, weight: .semibold),
+        horizontalPadding: CGFloat = 26
     ) {
         self.accent = accent
         self.background = background
@@ -53,6 +57,7 @@ public struct ShortcutRecorderStyle {
         self.minWidth = minWidth
         self.font = font
         self.shortcutFont = shortcutFont
+        self.horizontalPadding = horizontalPadding
     }
 
     /// Follows the system appearance and the user's system accent colour.
