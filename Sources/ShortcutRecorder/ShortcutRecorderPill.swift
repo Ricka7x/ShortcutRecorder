@@ -35,6 +35,7 @@ struct ShortcutRecorderPill: View {
                 if showsClear { clearButton }
             }
             .contentShape(Rectangle())
+            .help(style.messagesFitWidth ? feedbackMessage ?? "" : "")
     }
 
     // MARK: - Pieces
@@ -42,10 +43,12 @@ struct ShortcutRecorderPill: View {
     @ViewBuilder
     private var content: some View {
         if let message = feedbackMessage, let color = feedbackColor {
-            Text(message)
+            Text(style.messagesFitWidth ? compact(message) : message)
                 .font(style.font)
                 .foregroundStyle(color)
                 .lineLimit(1)
+                .truncationMode(.middle)
+                .frame(maxWidth: style.messagesFitWidth ? max(style.minWidth - style.horizontalPadding * 2, 0) : nil)
         } else if isRecording {
             if liveModifiers.isEmpty {
                 Text("Press shortcut…")
@@ -66,6 +69,15 @@ struct ShortcutRecorderPill: View {
             Text(placeholder)
                 .font(style.font)
                 .foregroundStyle(style.secondaryText)
+        }
+    }
+
+    /// The short form of the longer messages; one naming a menu item is cut in the middle instead.
+    private func compact(_ message: String) -> String {
+        switch feedback {
+        case .warning: "Press again"
+        case .error where message.hasPrefix("Not allowed"): "Not allowed"
+        default: message
         }
     }
 

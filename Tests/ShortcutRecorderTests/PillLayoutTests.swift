@@ -65,4 +65,22 @@ final class PillLayoutTests: XCTestCase {
         let long = size(of: .init(shortcutText: nil, isRecording: true, feedback: .error("Used by “A Very Long Menu Item Title”")))
         XCTAssertGreaterThan(long.width, short.width)
     }
+
+    func testACompactRecorderKeepsOneWidthWhateverItSays() {
+        var style = ShortcutRecorderStyle(horizontalPadding: 8, messagesFitWidth: true)
+        style.minWidth = 112
+        style.font = .system(size: 11, weight: .medium)
+        let messages: [ShortcutRecordingController.Feedback] = [
+            .error("Add ⌘, ⌥ or ⌃"), .error("Used by “A Very Long Menu Item Title”"), .error("Not allowed on this macOS"),
+            .warning("Reserved by macOS. Press again to use it"),
+        ]
+        for feedback in messages {
+            let pill = ShortcutRecorderPill(shortcutText: nil, isRecording: true, feedback: feedback)
+            XCTAssertEqual(size(of: pill, style: style).width, 112, accuracy: 0.5, "\(feedback)")
+        }
+    }
+
+    func testMessagesStillGrowTheRecorderUnlessAsked() {
+        XCTAssertFalse(ShortcutRecorderStyle.default.messagesFitWidth)
+    }
 }

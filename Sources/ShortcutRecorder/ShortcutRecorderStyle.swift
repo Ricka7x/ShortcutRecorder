@@ -29,6 +29,9 @@ public struct ShortcutRecorderStyle {
     public var font: Font
     /// The recorded shortcut itself.
     public var shortcutFont: Font
+    /// For a compact recorder in a fixed space: a conflict message never makes the recorder wider than `minWidth`. A
+    /// short label is shown, and the whole sentence is the tooltip. Off by default, where the recorder grows to fit.
+    public var messagesFitWidth: Bool
 
     public init(
         accent: Color = .accentColor,
@@ -43,7 +46,8 @@ public struct ShortcutRecorderStyle {
         minWidth: CGFloat = 150,
         font: Font = .system(size: 12, weight: .medium),
         shortcutFont: Font = .system(size: 13, weight: .semibold),
-        horizontalPadding: CGFloat = 26
+        horizontalPadding: CGFloat = 26,
+        messagesFitWidth: Bool = false
     ) {
         self.accent = accent
         self.background = background
@@ -58,6 +62,7 @@ public struct ShortcutRecorderStyle {
         self.font = font
         self.shortcutFont = shortcutFont
         self.horizontalPadding = horizontalPadding
+        self.messagesFitWidth = messagesFitWidth
     }
 
     /// Follows the system appearance and the user's system accent colour.
